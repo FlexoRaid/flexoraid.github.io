@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Freeway Cola 0,33 l – Warenpräsentation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-original">
+    <div class="showcase-shell">
+        <div class="product-card" id="product-card">
+            <div class="bg-layer bg-original"></div>
+            <div class="bg-layer bg-zero"></div>
+
+            <div class="can-stage-layer">
+                <div class="can-halo"></div>
+                <div class="can-stack">
+                    <img src="FreewayRed.png" alt="Freeway Cola Original 0,33 l" class="can-image can-red active" id="can-original">
+                    <img src="FreewayBlack.png" alt="Freeway Cola Zero Sugar 0,33 l" class="can-image can-black" id="can-zero">
+                </div>
+                <div class="can-shadow"></div>
+            </div>
+
+            <header class="card-header">
+                <div class="logo-mark">
+                    <img src="Lidl.png" alt="Lidl logo" class="logo-image">
+                </div>
+
+                <nav class="top-pills" aria-label="Hauptnavigation">
+                    <button class="top-pill active" data-view="home">Produkt</button>
+                    <button class="top-pill" data-view="bogen">Waren-Bogen</button>
+                    <button class="top-pill" data-view="vergleich">Vergleich</button>
+                    <button class="top-pill" data-view="verkauf">Verkauf</button>
+                </nav>
+
+                <div class="header-icons">
+                    <button class="icon-circle" id="btn-info" title="Infos anzeigen">i</button>
+                    <button class="icon-circle active-icon" id="btn-quick-switch" title="Sorte wechseln">⇄</button>
+                </div>
+            </header>
+
+            <div class="tone-switcher" id="tone-switcher">
+                <button class="tone-btn active" data-variant="original">
+                    <span class="tone-dot original-dot"></span>
+                    Original
+                </button>
+                <button class="tone-btn" data-variant="zero">
+                    <span class="tone-dot zero-dot"></span>
+                    Zero
+                </button>
+            </div>
+
+            <section id="view-home" class="view-section active">
+                <div class="home-grid">
+                    <div class="left-info-stack">
+                        <div class="left-info info-original active" id="info-original">
+                            <h1>Freeway Cola<br>Original 0,33 l</h1>
+                            <p class="product-desc">Klassisches, koffeinhaltiges Erfrischungsgetränk mit Zucker. Perfekt gekühlt in der handlichen 0,33 l Dose.</p>
+                            <div class="feature-tags" id="feature-tags-original"></div>
+                            <div class="meta-line">330 ml / 139 kcal</div>
+                        </div>
+
+                        <div class="left-info info-zero" id="info-zero">
+                            <h1>Freeway Cola<br>Zero 0,33 l</h1>
+                            <p class="product-desc">Kalorienfreies, koffeinhaltiges Erfrischungsgetränk mit Süßungsmitteln – voller Cola-Geschmack ohne Zucker in der 0,33 l Dose.</p>
+                            <div class="feature-tags" id="feature-tags-zero"></div>
+                            <div class="meta-line">330 ml / ~1 kcal</div>
+                        </div>
+                    </div>
+
+                    <div class="center-spacer"></div>
+                    <div class="right-spacer"></div>
+                </div>
+
+                <footer class="card-footer">
+                    <p class="footer-note" id="footer-note">Lidl Eigenmarke Freeway • zzgl. 0,25 € Einwegpfand • Hergestellt in Deutschland</p>
+
+                    <div class="price-display" id="price-display">0,39 €</div>
+
+                    <div class="footer-actions">
+                        <div class="qty-control">
+                            <button class="qty-btn" id="qty-minus">−</button>
+                            <span id="qty-value">1</span>
+                            <button class="qty-btn" id="qty-plus">+</button>
+                        </div>
+
+                        <div class="arrow-controls">
+                            <button class="arrow-btn" id="arrow-prev" aria-label="Vorherige Sorte">←</button>
+                            <button class="arrow-btn" id="arrow-next" aria-label="Nächste Sorte">→</button>
+                        </div>
+
+                        <button class="cta-btn" id="btn-open-bogen">Datenblatt</button>
+                    </div>
+                </footer>
+            </section>
+
+            <section id="view-bogen" class="view-section">
+                <div class="panel-box">
+                    <div class="panel-header">
+                        <h2 id="bogen-title">Warenbeschreibungsbogen – Freeway Cola Original</h2>
+                        <span class="panel-badge">0,33 l Dose</span>
+                    </div>
+                    <div class="table-scroll">
+                        <table>
+                            <tbody id="table-bogen"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="view-vergleich" class="view-section">
+                <div class="panel-box">
+                    <div class="panel-header">
+                        <h2>Direktvergleich: Original vs. Zero</h2>
+                        <span class="panel-badge">0,33 l Dose</span>
+                    </div>
+                    <div class="table-scroll">
+                        <table class="compare-table">
+                            <thead>
+                                <tr>
+                                    <th>Kriterium</th>
+                                    <th>Freeway Cola Original</th>
+                                    <th>Freeway Cola Zero</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-compare"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="view-verkauf" class="view-section">
+                <div class="verkauf-grid">
+                    <div class="panel-box verkauf-panel">
+                        <div class="panel-header">
+                            <h2 id="senses-title">5-Sinne-Beschreibung</h2>
+                            <span class="panel-badge" id="senses-badge">Original</span>
+                        </div>
+                        <ul class="sense-list" id="sense-list"></ul>
+                    </div>
+
+                    <div class="panel-box verkauf-panel">
+                        <div class="panel-header">
+                            <h2>Eigenschaft – Vorteil – Nutzen</h2>
+                            <span class="panel-badge">E-V-N</span>
+                        </div>
+                        <div class="evn-scroll">
+                            <div id="evn-list"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
