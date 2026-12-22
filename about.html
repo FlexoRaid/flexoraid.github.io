@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Me | Jonatan | FlexoRaid</title>
+  <meta name="description" content="About Jonatan (FlexoRaid): a developer from Germany who loves programming, chess and new technology.">
+  <meta name="theme-color" content="#0a0d16">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%238fa3ff'/%3E%3Cpath d='M11 9h11v3.2h-7.6v3.1h6.4v3.1h-6.4V24H11z' fill='%230a0d16'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html">
+        <span class="brand__mark" aria-hidden="true">F</span>
+        <span>FlexoRaid</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="about.html" aria-current="page">About Me</a>
+        <a href="projects.html">Projects</a>
+        <a href="sitemaps.html">Sitemaps</a>
+        <a href="socials.html">Socials</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <div class="page-head reveal">
+        <h1>About me</h1>
+        <p>A developer from Germany, learning in public and building things worth sharing.</p>
+      </div>
+    </div>
+
+    <section class="section reveal">
+      <div class="container about">
+        <div class="prose">
+          <p>Hi, I'm <strong>Jonatan</strong>. I'm <span data-age-years>17</span> years old and I live in Germany. Programming got me hooked early and it hasn't let go since: I started with HTML and CSS, moved on to JavaScript and Python, and I'm now getting into C++.</p>
+          <p>Outside of code I play video games, play chess on Chess.com, and follow whatever new technology catches my eye. I like building things I can actually show to people, and I write down what I learn along the way.</p>
+          <p>My goal is simple: get a little better every day and contribute to projects that matter in the tech world.</p>
+        </div>
+
+        <aside class="glass profile-card" aria-label="Quick facts">
+          <div class="profile-card__head">
+            <div class="avatar avatar--sm" data-avatar data-status="offline">
+              <span class="avatar__fallback" aria-hidden="true">J</span>
+              <img src="Profile.JPG"Portrait of Jonatan" width="104" height="104">
+              <span class="avatar__dot" data-status-dot role="img" aria-label="Offline"></span>
+            </div>
+            <div>
+              <p class="profile-card__name">Jonatan Przewlocki</p>
+              <p class="profile-card__alias">FlexoRaid</p>
+            </div>
+          </div>
+          <dl class="facts">
+            <div><dt>Based in</dt><dd>Germany</dd></div>
+            <div><dt>Age</dt><dd><span data-age-years>17</span> years</dd></div>
+            <div><dt>Speaks</dt><dd>German, Polish, English</dd></div>
+            <div><dt>Builds with</dt><dd>HTML, CSS, JavaScript, C++</dd></div>
+            <div><dt>Plays chess as</dt><dd>Jonatanp0</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <h2>What I'm into</h2>
+          </div>
+        </div>
+        <div class="interests">
+          <article class="interest">
+            <h3>Building for the web</h3>
+            <p>Clean layouts, readable code and small details that make a page feel alive.</p>
+          </article>
+          <article class="interest">
+            <h3>Chess</h3>
+            <p>Bullet, blitz and rapid on Chess.com. Every lost game is a lesson I'd rather learn quickly.</p>
+          </article>
+          <article class="interest">
+            <h3>Games and new tech</h3>
+            <p>Video games for the fun, new technology for the curiosity, and both for inspiration.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <div class="container">
+        <div class="glass donate">
+          <div>
+            <h2>Right now</h2>
+            <p>I'm digging into C++ and writing cleaner JavaScript. Want to talk about code, chess or a project idea? Say hi.</p>
+          </div>
+          <div class="donate__actions">
+            <a class="btn btn--primary" href="socials.html">Get in touch</a>
+            <a class="btn btn--ghost" href="index.html#chess">See my chess games</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>© <span data-year>2026</span> Jonatan Przewlocki. All rights reserved.</p>
+      <div class="site-footer__links">
+        <span>Open source on <a href="https://github.com/FlexoRaid" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+        <a href="#main">Back to top</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
