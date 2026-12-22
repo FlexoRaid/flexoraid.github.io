@@ -915,6 +915,31 @@ async function loadGames(base) {
     .sort((a, b) => b.end_time - a.end_time);
 }
 
+function initGamesToggle() {
+  const button = $('[data-games-toggle]');
+  const panel = $('[data-games-panel]');
+  if (!button || !panel) {
+    return;
+  }
+
+  const mobile = window.matchMedia('(max-width: 760px)');
+  let override = null;
+
+  const update = () => {
+    const hidden = override === null ? mobile.matches : override;
+    panel.hidden = hidden;
+    button.setAttribute('aria-expanded', String(!hidden));
+    button.textContent = hidden ? 'Show games table' : 'Hide games table';
+  };
+
+  button.addEventListener('click', () => {
+    override = !panel.hidden;
+    update();
+  });
+  mobile.addEventListener('change', update);
+  update();
+}
+
 async function initChess() {
   const ratings = $('[data-ratings]');
   const body = $('[data-games]');
@@ -956,4 +981,5 @@ renderSocials();
 renderSitemaps();
 renderSkills();
 initContributions();
+initGamesToggle();
 initChess();

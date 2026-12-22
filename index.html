@@ -131,7 +131,11 @@
         <div class="ratings" data-ratings></div>
         <p class="note" data-chess-note hidden></p>
 
-        <div class="glass games">
+        <div class="games-toolbar">
+          <button class="btn btn--ghost btn--small" type="button" data-games-toggle aria-expanded="true" aria-controls="chess-games">Hide games table</button>
+        </div>
+
+        <div class="glass games" id="chess-games" data-games-panel>
           <table class="games__table">
             <caption class="sr-only">Recent Chess.com games</caption>
             <thead>

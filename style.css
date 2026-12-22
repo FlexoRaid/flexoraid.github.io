@@ -896,9 +896,19 @@ button {
   display: none;
 }
 
-.games {
+.games-toolbar {
+  display: flex;
+  justify-content: flex-end;
   margin-top: 1.25rem;
+}
+
+.games {
+  margin-top: 0.75rem;
   overflow: hidden;
+}
+
+.games[hidden] {
+  display: none;
 }
 
 .games__table {
@@ -1507,6 +1517,17 @@ button {
     padding: 0.8rem 1rem;
     border-radius: var(--radius-sm);
     font-size: 1rem;
+  }
+
+  .rating .spark,
+  .rating .trend,
+  .rating .rating__foot,
+  .rating .skeleton--block {
+    display: none;
+  }
+
+  .games-toolbar .btn {
+    width: 100%;
   }
 
   .games__table thead {
