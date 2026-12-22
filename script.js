@@ -58,8 +58,17 @@ const ICONS = {
   tiktok: strokeIcon('<path d="M14 3.5v11a3.6 3.6 0 1 1-3.6-3.6"/><path d="M14 3.5c.3 2.4 1.9 4 4.5 4.2"/>'),
   x: strokeIcon('<path d="M4.5 4.5l15 15M19.5 4.5l-15 15"/>'),
   mail: strokeIcon('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7.5l8 5.5 8-5.5"/>'),
-  arrow: strokeIcon('<path d="M7 17L17 7M9 7h8v8"/>')
+  arrow: strokeIcon('<path d="M7 17L17 7M9 7h8v8"/>'),
+  sitemap: strokeIcon('<rect x="9" y="3" width="6" height="5" rx="1.5"/><rect x="3" y="16" width="6" height="5" rx="1.5"/><rect x="15" y="16" width="6" height="5" rx="1.5"/><path d="M12 8v4M6 16v-2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/>'),
+  globe: strokeIcon('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>'),
+  teaching: '<img src="./icons/teaching.png" alt="" aria-hidden="true" style="width:100%; height:auto; object-fit:contain; filter:invert(1)" />',
+  weather: '<img src="./icons/weather.png" alt="" aria-hidden="true" style="width:80%; height:auto; object-fit:contain; filter:invert(1)" />'
 };
+
+const SITEMAPS = [
+  { icon: 'teaching', name: 'Freeway', href: 'Freeway/freeway.html', newTab: true },
+  { icon: 'weather', name: 'Weather', href: 'Weather/weather.html', newTab: true }
+];
 
 const MODE_ICONS = {
   rapid: strokeIcon('<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 3h5"/>'),
@@ -476,6 +485,52 @@ function renderSocials() {
         </a>`;
     }).join('');
   });
+}
+
+function renderSitemaps() {
+  const container = $('[data-sitemaps]');
+  const empty = $('[data-sitemaps-empty]');
+  if (!container) {
+    return;
+  }
+
+  const items = Array.isArray(SITEMAPS) ? SITEMAPS.filter((item) => item && item.name && item.href) : [];
+  if (!items.length) {
+    container.innerHTML = '';
+    container.hidden = true;
+    container.style.display = 'none';
+    if (empty) {
+      empty.hidden = false;
+      empty.style.display = '';
+    }
+    return;
+  }
+
+  if (empty) {
+    empty.hidden = true;
+    empty.style.display = 'none';
+  }
+  container.hidden = false;
+  container.style.display = '';
+  container.innerHTML = `
+    <ul class="skills" style="display:grid;gap:12px">
+      ${items.map((item) => {
+        const external = /^https?:\/\//i.test(item.href) || Boolean(item.newTab);
+        const icon = ICONS[item.icon] || item.icon || ICONS.sitemap;
+        return `
+          <li>
+            <a class="skill glass" href="${escapeHtml(item.href)}"${external ? ' target="_blank" rel="noopener noreferrer"' : ''} style="display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit">
+              <span class="skill__code" style="display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px">${icon}</span>
+              <div class="skill__body" style="flex:1">
+                <div class="skill__row">
+                  <p class="skill__name">${escapeHtml(item.name)}</p>
+                  <span class="social__arrow">${ICONS.arrow}</span>
+                </div>
+              </div>
+            </a>
+          </li>`;
+      }).join('')}
+    </ul>`;
 }
 
 function skillMarkup(item) {
@@ -898,6 +953,7 @@ initFooter();
 initStatus();
 initAge();
 renderSocials();
+renderSitemaps();
 renderSkills();
 initContributions();
 initChess();
