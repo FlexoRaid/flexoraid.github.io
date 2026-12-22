@@ -35,7 +35,7 @@ const SPOKEN_LANGUAGES = [
   { code: 'DE', name: 'Deutsch', level: 'Native', value: 100 },
   { code: 'EN', name: 'English', level: 'Fluent', value: 80 },
   { code: 'PL', name: 'Polski', level: 'Native', value: 100 },
-  { code: 'RU', name: 'Russian', level: 'Beginner', value: 7 }
+  { code: 'RU', name: 'русский', level: 'Beginner', value: 7 }
 ];
 
 const TECH_STACK = [
@@ -62,12 +62,19 @@ const ICONS = {
   sitemap: strokeIcon('<rect x="9" y="3" width="6" height="5" rx="1.5"/><rect x="3" y="16" width="6" height="5" rx="1.5"/><rect x="15" y="16" width="6" height="5" rx="1.5"/><path d="M12 8v4M6 16v-2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/>'),
   globe: strokeIcon('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>'),
   teaching: '<img src="./icons/teaching.png" alt="" aria-hidden="true" style="width:100%; height:auto; object-fit:contain; filter:invert(1)" />',
-  weather: '<img src="./icons/weather.png" alt="" aria-hidden="true" style="width:80%; height:auto; object-fit:contain; filter:invert(1)" />'
+  weather: '<img src="./icons/weather.png" alt="" aria-hidden="true" style="width:80%; height:auto; object-fit:contain; filter:invert(1)" />',
+  saldo: '<img src="./icons/saldo.png" alt="" aria-hidden="true" style="width:80%; height:auto; object-fit:contain; filter:invert(1)" />',
+  hyprforge: '<img src="./icons/hyprforge.png" alt="" aria-hidden="true" style="width:80%; height:auto; object-fit:contain; filter:invert(1)" />'
 };
 
 const SITEMAPS = [
   { icon: 'teaching', name: 'Freeway', href: 'Freeway/freeway.html', newTab: true },
   { icon: 'weather', name: 'Weather', href: 'Weather/weather.html', newTab: true }
+];
+
+const PROJECTS = [
+  { icon: 'saldo', name: 'saldo-cpp', href: 'https://github.com/FlexoRaid/saldo-cpp', newTab: true },
+  { icon: 'hyprforge', name: 'hyprforge', href: 'https://github.com/FlexoRaid/hyprforge', newTab: true }
 ];
 
 const MODE_ICONS = {
@@ -487,14 +494,14 @@ function renderSocials() {
   });
 }
 
-function renderSitemaps() {
-  const container = $('[data-sitemaps]');
-  const empty = $('[data-sitemaps-empty]');
+function renderLinkList(list, containerSelector, emptySelector) {
+  const container = $(containerSelector);
+  const empty = $(emptySelector);
   if (!container) {
     return;
   }
 
-  const items = Array.isArray(SITEMAPS) ? SITEMAPS.filter((item) => item && item.name && item.href) : [];
+  const items = Array.isArray(list) ? list.filter((item) => item && item.name && item.href) : [];
   if (!items.length) {
     container.innerHTML = '';
     container.hidden = true;
@@ -978,7 +985,8 @@ initFooter();
 initStatus();
 initAge();
 renderSocials();
-renderSitemaps();
+renderLinkList(SITEMAPS, '[data-sitemaps]', '[data-sitemaps-empty]');
+renderLinkList(PROJECTS, '[data-projects]', '[data-projects-empty]');
 renderSkills();
 initContributions();
 initGamesToggle();
