@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weather</title>
+  <link rel="stylesheet" href="weather.css">
+</head>
+<body class="clear day">
+  <div id="background" aria-hidden="true">
+    <div class="sun">
+      <div class="beams"></div>
+      <div class="corona"></div>
+      <div class="core"></div>
+      <div class="flare a"></div>
+      <div class="flare b"></div>
+      <div class="flare c"></div>
+    </div>
+    <div class="moon">
+      <div class="halo"></div>
+      <div class="disc"></div>
+    </div>
+    <canvas id="sky"></canvas>
+    <div class="lightning"></div>
+  </div>
+  <main>
+    <div class="search">
+      <input id="query" type="search" placeholder="Search city..." autocomplete="off" aria-label="Search city">
+      <button id="locate" type="button" aria-label="Use my location">➤</button>
+      <ul id="results" class="glass" hidden></ul>
+    </div>
+    <p id="status" role="status"></p>
+    <div id="app" hidden>
+      <header>
+        <h1 id="place"></h1>
+        <div id="temp"></div>
+        <p id="condition"></p>
+        <p id="range"></p>
+      </header>
+      <div class="grid">
+        <section class="glass hourly">
+          <h2>Hourly Forecast</h2>
+          <div id="hours" tabindex="0"></div>
+        </section>
+        <section class="glass daily">
+          <h2>9-Day Forecast</h2>
+          <ul id="days"></ul>
+        </section>
+        <section class="glass card">
+          <h2>Air Quality</h2>
+          <div id="air"></div>
+        </section>
+        <section class="glass card">
+          <h2>UV Index</h2>
+          <div id="uv"></div>
+        </section>
+        <section class="glass card">
+          <h2>Sunrise / Sunset</h2>
+          <div id="sun"></div>
+        </section>
+        <section class="glass card">
+          <h2>Wind</h2>
+          <div id="wind"></div>
+        </section>
+        <section class="glass card">
+          <h2>Feels Like</h2>
+          <div id="feels"></div>
+        </section>
+        <section class="glass card">
+          <h2>Humidity</h2>
+          <div id="humidity"></div>
+        </section>
+        <section class="glass card">
+          <h2>Visibility</h2>
+          <div id="visibility"></div>
+        </section>
+        <section class="glass card">
+          <h2>Pressure</h2>
+          <div id="pressure"></div>
+        </section>
+      </div>
+      <footer>Weather data: Open-Meteo.com</footer>
+    </div>
+  </main>
+  <script src="weather.js"></script>
+</body>
+</html>
