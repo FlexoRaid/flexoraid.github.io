@@ -64,12 +64,14 @@ const ICONS = {
   teaching: '<img src="./icons/teaching.png" alt="" aria-hidden="true" style="width:100%; height:auto; object-fit:contain; filter:invert(1)" />',
   weather: '<img src="./icons/weather.png" alt="" aria-hidden="true" style="width:80%; height:auto; object-fit:contain; filter:invert(1)" />',
   saldo: '<img src="./icons/saldo.png" alt="" aria-hidden="true" style="width:80%; height:auto; object-fit:contain; filter:invert(1)" />',
-  hyprforge: '<img src="./icons/hyprforge.png" alt="" aria-hidden="true" style="width:80%; height:auto; object-fit:contain; filter:invert(1)" />'
+  hyprforge: '<img src="./icons/hyprforge.png" alt="" aria-hidden="true" style="width:80%; height:auto; object-fit:contain; filter:invert(1)" />',
+  poker: '<img src="./icons/poker.png" alt="" aria-hidden="true" style="width:80%; height:auto; object-fit:contain; filter:invert(1)" />'
 };
 
 const SITEMAPS = [
   { icon: 'teaching', name: 'Freeway', href: 'Freeway/freeway.html', newTab: true },
-  { icon: 'weather', name: 'Weather', href: 'Weather/weather.html', newTab: true }
+  { icon: 'weather', name: 'Weather', href: 'Weather/weather.html', newTab: true },
+  { icon: 'poker', name: 'Poker', href: 'Poker/poker.html', newTab: true }
 ];
 
 const PROJECTS = [

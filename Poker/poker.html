@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Poker Arena</title>
+  <link rel="stylesheet" href="poker.css">
+</head>
+<body data-view="play">
+  <div class="chip one" aria-hidden="true">♠</div>
+  <div class="chip two" aria-hidden="true">♠</div>
+  <div class="app">
+    <header>
+      <strong>POKER ARENA</strong>
+      <nav>
+        <button data-view="play" class="on">Play</button>
+        <button data-view="stats" class="mobile">Stats</button>
+        <button data-view="activity" class="mobile">Activity</button>
+        <button data-info="learn">Learn</button>
+        <button data-info="board">Leaderboard</button>
+      </nav>
+      <div class="user">
+        <div class="avatar">YOU</div>
+        <div><b>You</b><small id="badge"></small></div>
+      </div>
+    </header>
+    <aside class="left">
+      <h1>No Limit Hold'em</h1>
+      <p class="muted">10 / 20 · Hand #<span id="handNo"></span></p>
+      <section class="panel">
+        <h2>Your stats</h2>
+        <dl id="stats"></dl>
+      </section>
+      <section class="panel">
+        <h2>Next rank</h2>
+        <p id="rank"></p>
+        <progress id="progress" max="1"></progress>
+      </section>
+      <section class="panel">
+        <h2>Trend, ELO</h2>
+        <div id="ranges" class="tabs"></div>
+        <svg viewBox="0 0 200 60" preserveAspectRatio="none"><polyline id="spark"/></svg>
+      </section>
+    </aside>
+    <main>
+      <div class="table">
+        <div class="felt"></div>
+        <div id="pot"></div>
+        <div id="board"></div>
+        <div id="seats"></div>
+      </div>
+      <p id="status" role="status"></p>
+      <div id="betting">
+        <input id="slider" type="range" aria-label="Bet amount">
+        <div class="quick">
+          <button data-size="min">Min</button>
+          <button data-size="0.5">1/2 Pot</button>
+          <button data-size="1">Pot</button>
+          <button data-size="2">2x Pot</button>
+          <button data-size="all">All In</button>
+          <input id="amount" type="number" aria-label="Amount">
+        </div>
+      </div>
+      <div class="actions">
+        <button id="fold">Fold</button>
+        <button id="call">Call</button>
+        <button id="raise">Raise</button>
+        <button id="next">Deal next hand</button>
+      </div>
+      <div class="tableLinks">
+        <button data-setup>New table</button>
+        <button data-setup class="leave">Leave table</button>
+      </div>
+    </main>
+    <aside class="right">
+      <section class="panel">
+        <div class="tabs">
+          <button data-tab="history" class="on">History</button>
+          <button data-tab="progressTab">Progress</button>
+          <button data-tab="chat">Chat</button>
+        </div>
+        <ul id="feed"></ul>
+      </section>
+    </aside>
+  </div>
+  <dialog id="setup">
+    <h2>Set up your table</h2>
+    <p class="muted">How many bots do you want to play against?</p>
+    <div id="counts" class="tabs"></div>
+    <ul id="lineup"></ul>
+    <button id="start" class="primary">Start game</button>
+    <button id="cancel">Back to table</button>
+    <button id="reset" class="leave">Reset save (1000 credits)</button>
+  </dialog>
+  <dialog id="info">
+    <div id="infoBody"></div>
+    <button id="close" class="primary">Close</button>
+  </dialog>
+  <script src="poker.js"></script>
+</body>
+</html>
