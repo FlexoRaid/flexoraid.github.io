@@ -426,6 +426,40 @@ dialog > button {
   left: 2%;
 }
 
+#feed::-webkit-scrollbar {
+  width: 4px;
+}
+
+#feed::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#feed::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 4px;
+}
+
+#feed:hover::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+#feed::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  #feed {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+  }
+
+  #feed:hover {
+    scrollbar-color: rgba(255, 255, 255, 0.4) transparent;
+  }
+}
+
 @media (max-width: 1100px) {
   .app {
     grid-template-columns: minmax(0, 1fr);
