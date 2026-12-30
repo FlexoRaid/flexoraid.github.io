@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roulette Arena</title>
+  <link rel="stylesheet" href="roulette.css">
+</head>
+<body data-view="play">
+  <div class="decor one" aria-hidden="true">♠</div>
+  <div class="decor two" aria-hidden="true">♦</div>
+  <div class="app">
+    <header>
+      <strong>ROULETTE ARENA</strong>
+      <nav>
+        <button data-view="play" class="on">Play</button>
+        <button data-view="stats" class="mobile">Stats</button>
+        <button data-view="activity" class="mobile">Activity</button>
+        <button data-info="learn">Learn</button>
+        <button data-info="board">Leaderboard</button>
+      </nav>
+      <div class="user">
+        <div class="avatar">YOU</div>
+        <div><b>You</b><small id="badge"></small></div>
+      </div>
+    </header>
+    <aside class="left">
+      <h1>European Roulette</h1>
+      <p class="muted">Single zero · Spin #<span id="spinNo"></span></p>
+      <section class="panel">
+        <h2>Your stats</h2>
+        <dl id="stats"></dl>
+      </section>
+      <section class="panel">
+        <h2>Next rank</h2>
+        <p id="rank"></p>
+        <progress id="progress" max="1"></progress>
+      </section>
+      <section class="panel">
+        <h2>Trend, ELO</h2>
+        <div id="ranges" class="tabs"></div>
+        <svg class="trend" viewBox="0 0 200 60" preserveAspectRatio="none"><polyline id="spark"/></svg>
+      </section>
+    </aside>
+    <main>
+      <div class="table">
+        <div class="felt"></div>
+        <svg id="wheel" viewBox="-100 -100 200 200" role="img" aria-label="European roulette wheel">
+          <circle r="99" class="rim"/>
+          <circle r="92" class="track"/>
+          <g id="rotor"></g>
+          <g id="arm"><circle id="ball" r="3.6"/></g>
+          <text id="result" y="2"></text>
+          <text id="resultName" y="20"></text>
+        </svg>
+        <div id="recent" aria-label="Last numbers"></div>
+      </div>
+      <p id="status" role="status"></p>
+      <div id="layout"></div>
+      <div id="chips"></div>
+      <input id="slider" type="range" min="10" max="500" step="5" aria-label="Chip value">
+      <p class="betInfo">Chip <b id="chipValue"></b> · Total bet <b id="totalBet"></b></p>
+      <div class="quick">
+        <button id="clear">Clear Bets</button>
+        <button id="repeat">Repeat Last Bet</button>
+        <button id="double">Double Bets</button>
+      </div>
+      <div class="actions">
+        <button id="spin">Spin</button>
+      </div>
+      <div class="tableLinks">
+        <button id="newTable">New table</button>
+        <button id="reset" class="leave">Reset save</button>
+      </div>
+    </main>
+    <aside class="right">
+      <section class="panel">
+        <div class="tabs">
+          <button data-tab="history" class="on">History</button>
+          <button data-tab="progress">Progress</button>
+          <button data-tab="chat">Chat</button>
+        </div>
+        <ul id="feed" tabindex="0"></ul>
+      </section>
+    </aside>
+  </div>
+  <dialog id="info">
+    <div id="infoBody"></div>
+    <button id="close" class="primary">Close</button>
+  </dialog>
+  <script src="roulette.js"></script>
+</body>
+</html>

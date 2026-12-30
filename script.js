@@ -66,14 +66,18 @@ const ICONS = {
   saldo: '<img src="./icons/saldo.png" alt="" aria-hidden="true" style="width:80%; height:auto; object-fit:contain; filter:invert(1)" />',
   hyprforge: '<img src="./icons/hyprforge.png" alt="" aria-hidden="true" style="width:80%; height:auto; object-fit:contain; filter:invert(1)" />',
   poker: '<img src="./icons/poker.png" alt="" aria-hidden="true" style="width:80%; height:auto; object-fit:contain; filter:invert(1)" />',
-  anime: '<img src="./icons/anime.png" alt="" aria-hidden="true" style="width:80%; height:auto; object-fit:contain; filter:invert(1)" />'
+  anime: '<img src="./icons/anime.png" alt="" aria-hidden="true" style="width:80%; height:auto; object-fit:contain; filter:invert(1)" />',
+  bj: '<img src="./icons/bj.png" alt="" aria-hidden="true" style="width:80%; height:auto; object-fit:contain; filter:invert(1)" />',
+  roulette: '<img src="./icons/roulette.png" alt="" aria-hidden="true" style="width:80%; height:auto; object-fit:contain; filter:invert(1)" />',
 };
 
 const SITEMAPS = [
   { icon: 'teaching', name: 'Freeway', href: 'Freeway/freeway.html', newTab: true },
   { icon: 'weather', name: 'Weather', href: 'Weather/weather.html', newTab: true },
+  { icon: 'anime', name: 'Anime', href: 'Anime/anime.html', newTab: false },
   { icon: 'poker', name: 'Poker', href: 'Poker/poker.html', newTab: true },
-  { icon: 'anime', name: 'Anime', href: 'Anime/anime.html', newTab: false }
+  { icon: 'bj', name: 'Blackjack', href: 'BJ/bj.html', newTab: true },
+  { icon: 'roulette', name: 'Roulette', href: 'Roulette/roulette.html', newTab: true },
 ];
 
 const PROJECTS = [
