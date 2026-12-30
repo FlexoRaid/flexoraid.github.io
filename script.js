@@ -69,6 +69,7 @@ const ICONS = {
   anime: '<img src="./icons/anime.png" alt="" aria-hidden="true" style="width:80%; height:auto; object-fit:contain; filter:invert(1)" />',
   bj: '<img src="./icons/bj.png" alt="" aria-hidden="true" style="width:80%; height:auto; object-fit:contain; filter:invert(1)" />',
   roulette: '<img src="./icons/roulette.png" alt="" aria-hidden="true" style="width:80%; height:auto; object-fit:contain; filter:invert(1)" />',
+  slots: '<img src="./icons/slots.png" alt="" aria-hidden="true" style="width:80%; height:auto; object-fit:contain; filter:invert(1)" />',
 };
 
 const SITEMAPS = [
@@ -78,6 +79,7 @@ const SITEMAPS = [
   { icon: 'poker', name: 'Poker', href: 'Poker/poker.html', newTab: true },
   { icon: 'bj', name: 'Blackjack', href: 'BJ/bj.html', newTab: true },
   { icon: 'roulette', name: 'Roulette', href: 'Roulette/roulette.html', newTab: true },
+  { icon: 'slots', name: 'Slots', href: 'Slots/slots.html', newTab: true },
 ];
 
 const PROJECTS = [

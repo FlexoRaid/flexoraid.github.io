@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slots Arena</title>
+  <link rel="stylesheet" href="slots.css">
+</head>
+<body data-view="play">
+  <div class="chip one" aria-hidden="true">♠</div>
+  <div class="chip two" aria-hidden="true">♠</div>
+  <div class="app">
+    <header>
+      <strong>SLOTS ARENA</strong>
+      <nav>
+        <button data-view="play" class="on">Play</button>
+        <button data-view="stats" class="mobile">Stats</button>
+        <button data-view="activity" class="mobile">Activity</button>
+        <button data-info="paytable">Paytable</button>
+        <button data-info="board">Leaderboard</button>
+      </nav>
+      <div class="user">
+        <div class="avatar">YOU</div>
+        <div><b>You</b><small id="badge"></small></div>
+      </div>
+    </header>
+    <aside class="left">
+      <h1>Triple Red Hot 777</h1>
+      <p class="muted">3 reels, 1 payline, spin #<span id="spinNo"></span></p>
+      <section class="panel">
+        <h2>Your stats</h2>
+        <dl id="stats"></dl>
+      </section>
+      <section class="panel">
+        <h2>Next rank</h2>
+        <p id="rank"></p>
+        <progress id="progress" max="1"></progress>
+      </section>
+      <section class="panel">
+        <h2>Trend, ELO</h2>
+        <div id="ranges" class="tabs"></div>
+        <svg viewBox="0 0 200 60" preserveAspectRatio="none"><polyline id="spark"/></svg>
+      </section>
+    </aside>
+    <main>
+      <div class="cabinet">
+        <div class="marquee"><span>TRIPLE RED HOT</span><b>777</b><span>TOP PAY <em id="jackpot"></em></span></div>
+        <div id="reels">
+          <div class="reel"><div class="strip"></div></div>
+          <div class="reel"><div class="strip"></div></div>
+          <div class="reel"><div class="strip"></div></div>
+          <div class="payline"></div>
+        </div>
+        <div id="banner" role="status"></div>
+      </div>
+      <div class="betting">
+        <input id="slider" type="range" min="5" step="5" aria-label="Bet amount">
+        <div class="quick">
+          <button data-bet="5">Min</button>
+          <button data-bet="10">10</button>
+          <button data-bet="25">25</button>
+          <button data-bet="50">50</button>
+          <button data-bet="100">100</button>
+          <button data-bet="max">Max</button>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="repeat">Repeat Bet</button>
+        <button id="spin">Spin</button>
+        <button id="topup">Top up to 1000 credits</button>
+      </div>
+      <div class="tableLinks">
+        <button id="fresh">New machine</button>
+        <div>
+          <button id="auto" aria-pressed="false">Auto</button>
+          <button id="turbo" aria-pressed="false">Turbo</button>
+        </div>
+        <button id="reset" class="leave">Reset save</button>
+      </div>
+      <section class="panel">
+        <ul id="paytable" class="paytable"></ul>
+      </section>
+    </main>
+    <aside class="right">
+      <section class="panel">
+        <div class="tabs">
+          <button data-tab="history" class="on">History</button>
+          <button data-tab="progressTab">Progress</button>
+          <button data-tab="chat">Chat</button>
+        </div>
+        <ul id="feed" tabindex="0"></ul>
+      </section>
+    </aside>
+  </div>
+  <dialog id="info">
+    <div id="infoBody"></div>
+    <button id="close" class="primary">Close</button>
+  </dialog>
+  <script src="slots.js"></script>
+</body>
+</html>
