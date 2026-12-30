@@ -73,7 +73,7 @@ const SITEMAPS = [
   { icon: 'teaching', name: 'Freeway', href: 'Freeway/freeway.html', newTab: true },
   { icon: 'weather', name: 'Weather', href: 'Weather/weather.html', newTab: true },
   { icon: 'poker', name: 'Poker', href: 'Poker/poker.html', newTab: true },
-  { icon: 'anime', name: 'Anime', href: 'Anime/anime.html', newTab: true }
+  { icon: 'anime', name: 'Anime', href: 'Anime/anime.html', newTab: false }
 ];
 
 const PROJECTS = [
