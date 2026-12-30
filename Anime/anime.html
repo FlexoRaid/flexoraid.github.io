@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anime Archive | FlexoRaid</title>
+  <meta name="description" content="Jonatan's personal anime and movie review and watchlist archive.">
+  <meta name="theme-color" content="#0a0d16">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="anime.css">
+  <script src="anime.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html">
+        <span class="brand__mark" aria-hidden="true">F</span>
+        <span>FlexoRaid</span>
+      </a>
+      <a class="btn btn--ghost" href="https://flexoraid.github.io">Portfolio</a>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="intro">
+      <h1>Anime archive</h1>
+      <p>What I've watched, what I'm watching and what I think about it.</p>
+      <div class="search glass" role="search">
+        <input type="search" id="search" placeholder="Search title, creator or review" aria-label="Search title, creator or review" autocomplete="off">
+        <button type="button" class="btn btn--ghost" id="clear" hidden>Clear</button>
+      </div>
+      <div class="filters" id="filters">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="completed" aria-pressed="false">Completed</button>
+        <button type="button" data-filter="watching" aria-pressed="false">Watching</button>
+        <button type="button" data-filter="plan" aria-pressed="false">Plan to watch</button>
+      </div>
+    </section>
+
+    <section class="section" id="results-section" hidden>
+      <h2>Results</h2>
+      <p class="note" id="count" aria-live="polite"></p>
+      <div class="grid" id="results"></div>
+    </section>
+
+    <div id="home">
+      <section class="section">
+        <h2>Top 10 anime</h2>
+        <div class="grid grid--top" id="top"></div>
+      </section>
+      <section class="section">
+        <h2>Currently watching</h2>
+        <div class="shelf" id="watching"></div>
+      </section>
+      <section class="section">
+        <h2>Plan to watch</h2>
+        <div class="shelf" id="plan"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">© <span id="year">2026</span> Jonatan Przewlocki</div>
+  </footer>
+
+  <dialog class="modal" id="modal" aria-labelledby="modal-title">
+    <button type="button" class="modal__close" id="close" aria-label="Close">×</button>
+    <div class="modal__body">
+      <div id="modal-poster"></div>
+      <div class="modal__info">
+        <h2 id="modal-title"></h2>
+        <dl class="facts">
+          <dt>Creator</dt>
+          <dd id="modal-author"></dd>
+          <dt>Released</dt>
+          <dd id="modal-date"></dd>
+          <dt>Status</dt>
+          <dd id="modal-status"></dd>
+        </dl>
+        <div class="score">
+          <span class="stars" id="modal-stars" role="img"></span>
+          <strong id="modal-rating"></strong>
+        </div>
+        <p id="modal-review"></p>
+        <a class="btn btn--primary" id="modal-watch" target="_blank" rel="noopener noreferrer">Watch now</a>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
